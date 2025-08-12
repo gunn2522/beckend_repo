@@ -1,0 +1,116 @@
+//   #users.controller.ts
+//   applyReferralCode = catchAsync(
+//     async (req: Request, res: Response, next: NextFunction) => {
+//       const userId = (req as any).user?._id; // current logged-in user
+
+//       if (!userId) {
+//         return res.status(401).json({ message: "Unauthorized" });
+//       }
+
+//       const referrerId = req.params.referralUserId;
+
+//       if (!referrerId) {
+//         return res.status(400).json({ message: "Referral ID missing in URL" });
+//       }
+
+//       // Call the service method, which returns a result object or throws error
+//       const result = await UserService.applyReferralCode(userId, referrerId);
+
+//       // Send success response
+//       res.status(200).json(result);
+//     }
+//   );
+//   getReferralInfo = catchAsync(async (req: Request, res: Response) => {
+//   const userId = (req as any).user?._id;
+//   if (!userId) return res.status(401).json({ message: 'Unauthorized' });
+
+//   const user = await User.findById(userId)
+//     .populate('referredBy', 'name points')  // who referred me
+//     .populate('referrals', 'name points');  // who I referred
+
+//   if (!user) return res.status(404).json({ message: 'User not found' });
+
+//   res.json({
+//     points: user.points,
+//     referredBy: user.referredBy,
+//     referrals: user.referrals,
+//   });
+// });
+
+
+
+// // UserService.service.tsx
+
+//   import User from '../models/User';
+
+// class UserService {
+//   // Method to apply referral code
+//   static async applyReferralCode(userId: string, referrerId: string) {
+//     // Find the referrer by ID
+//     const referrer = await User.findById(referrerId);
+//     if (!referrer) {
+//       throw new Error('Referrer not found');
+//     }
+
+//     // Find the user who is applying the referral
+//     const user = await User.findById(userId);
+//     if (!user) {
+//       throw new Error('User not found');
+//     }
+
+//     // Prevent user from referring themselves
+//     if (userId === referrerId) {
+//       throw new Error("You can't refer yourself");
+//     }
+
+//     // Optional: Prevent applying referral multiple times
+//     if (user.referredBy) {
+//       throw new Error("Referral code already applied");
+//     }
+
+//     // Add 20 points to the referrer
+//     referrer.points = (referrer.points || 0) + 20;
+//     await referrer.save();
+
+//     // Mark the user as referred by this referrer
+//     user.referredBy = referrerId;
+//     await user.save();
+
+//     return { message: 'Referral code applied successfully, 20 points awarded to referrer' };
+//   }
+// }
+
+// export default UserService;
+
+
+// // User.route.ts
+// router.post('/apply-referral/:referralUserId', authenticate, UserController.applyReferralCode);
+// router.get('/referral-info', authenticate, UserController.getReferralInfo);
+
+
+
+
+
+// #users.model.ts
+// // User schema example (Mongoose)
+// const userSchema = new mongoose.Schema({
+//   name: String,
+//   email: String,
+//   points: {
+//     type: Number,
+//     default: 0,
+//   },
+//   referredBy: {
+//     type: mongoose.Schema.Types.ObjectId,
+//     ref: 'User',       // Reference to another User document (the referrer)
+//     default: null,
+//   },
+//   // optionally keep track of referrals
+//   referrals: [{
+//     type: mongoose.Schema.Types.ObjectId,
+//     ref: 'User',       // List of users this user has referred
+//   }],
+// });
+
+
+
