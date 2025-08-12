@@ -13,7 +13,7 @@ UserRoute.post("/auth/register", UserController.registerEmailUser);
 UserRoute.post("/auth/login-email", UserController.loginEmailUser);
 UserRoute.get("/auth/nonce/:address", UserController.nonceWalletUser); // ← fix this!
 UserRoute.get("/leaderboard", UserController.getLeaderboard);
-UserRoute.post("/auth/login-telegram", UserController.telegramLoginOrRegister);
+UserRoute.post("/auth/login-telegram", UserController.loginOrRegisterTelegramUser);
 
 // Referral route
 UserRoute.post("/referral/:referralUserId", UserController.applyReferralCode);

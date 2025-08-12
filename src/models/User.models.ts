@@ -169,6 +169,7 @@ export interface IUser extends Document {
   // Timestamps managed by Mongoose
   createdAt: Date;
   updatedAt: Date;
+  lastSpinAt?: Date;  
 }
 
 // The Mongoose schema that maps to your MongoDB collection
@@ -184,6 +185,7 @@ const UserSchema = new Schema<IUser>(
     telegramPhotoUrl: { type: String },
     walletAddress: { type: String, unique: true, sparse: true, lowercase: true },
     walletConnected: { type: Boolean, default: false },
+    lastSpinAt: { type: Date, default: null }, 
 
     // --- All Referral System fields defined here ---
     token: { 
